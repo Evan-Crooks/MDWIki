@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Not Found</title>
+    <script>
+        window.onload = function() {
+            alert('The page "{{ name }}" does not exist.');
+            window.history.back();
+        }
+    </script>
+</head>
+<body>
+    {% include 'search_bar.html' %}
+</body>
+</html>

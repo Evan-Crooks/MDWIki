@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body.theme-dark {
+            background: #181818;
+            color: #eee;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #232323;
+            color: #bbb;
+            padding: 1em 1em 1em 1.5em;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            box-sizing: border-box;
+            border-right: 1px solid #333;
+        }
+
+        .main-content {
+            margin-left: 270px;
+            padding: 2em;
+        }
+
+        .outline-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .outline-list li {
+            margin-bottom: 0.3em;
+        }
+
+        .outline-list .h2 {
+            margin-left: 1em;
+        }
+
+        .outline-list .h3 {
+            margin-left: 2em;
+        }
+
+        .outline-list .h4 {
+            margin-left: 3em;
+        }
+
+        .outline-list .h5 {
+            margin-left: 4em;
+        }
+
+        .outline-list .h6 {
+            margin-left: 5em;
+        }
+
+        .outline-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 0.5em;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100vw;
+                height: auto;
+                position: static;
+                border-right: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1em;
+            }
+        }
+    </style>
+</head>
+
+<body class="theme-dark">
+    {% include 'search_bar.html' %}
+    <div class="sidebar">
+        <div class="outline-title">Outline</div>
+        <ul class="outline-list"> {% for h in outline %} <li class="h{{ h.level }}"><a href="#{{ h.anchor }}"
+                    style="color:inherit;text-decoration:none;">{{ h.text }}</a></li> {% endfor %} </ul>
+    </div>
+    <div class="main-content"> {{ content|safe }} </div>
+</body>
+
+</html>

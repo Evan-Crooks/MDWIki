@@ -1,0 +1,10 @@
+# Ignore all files in notes directory
+notes/*
+# But keep the notes directory itself
+!notes/
+# Allow .gitkeep or README.md if you want to keep the folder in git
+!notes/.gitkeep
+!notes/README.md
+
+# Ignore Python virtual environment
+.venv/

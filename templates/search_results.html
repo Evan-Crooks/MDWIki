@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body.theme-dark {
+            background: #181818;
+            color: #eee;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        .search-results-container {
+            max-width: 800px;
+            margin: 2em auto;
+            background: #232323;
+            border-radius: 8px;
+            padding: 2em;
+            box-shadow: 0 2px 16px #000a;
+        }
+        .search-title {
+            font-size: 1.5em;
+            margin-bottom: 1em;
+        }
+        .result-item {
+            margin-bottom: 1.5em;
+            padding-bottom: 1em;
+            border-bottom: 1px solid #333;
+        }
+        .result-title {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .result-snippet {
+            color: #bbb;
+            font-size: 0.98em;
+        }
+        a { color: #6fa8ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body class="theme-dark">
+    <div style="width:100%;text-align:right;padding:1em 2em 0 0;background:transparent;">
+        {% include 'search_bar.html' %}
+    </div>
+    <div class="search-results-container">
+        <div class="search-title">Search Results for "{{ query }}"</div>
+        {% if results %}
+            {% for r in results %}
+                <div class="result-item">
+                    <div class="result-title">
+                        <a href="/md/{{ r.name }}">{{ r.name }}</a>
+                    </div>
+                    <div class="result-snippet">{{ r.snippet|safe }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div>No results found.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
