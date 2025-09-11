@@ -14,6 +14,9 @@ run:
 wikify:
 	.venv\Scripts\python wikify.py
 
+pull:
+	.venv\Scripts\python pullFromCouch.py
+
 both: wikify run
 
 full: install wikify run

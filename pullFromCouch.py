@@ -74,7 +74,7 @@ if __name__ == "__main__":
         if header["_id"].endswith(".md"):
             output = construct_file(header, all_docs)
             # Write to 'notes' subfolder, preserving any subdirectories
-            out_path = os.path.join('notes', header["_id"])
+            out_path = os.path.join('allNotes', header["_id"])
             dir_name = os.path.dirname(out_path)
             if dir_name:
                 os.makedirs(dir_name, exist_ok=True)

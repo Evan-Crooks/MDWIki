@@ -33,7 +33,7 @@ def copy_wiki_notes(src_folder, dest_folder):
 
 if __name__ == "__main__":
     target_location = "notes"
-    vault_location = r'C:\Users\ecroo\OneDrive\Documents\Obsidian\Crisis on the Kaldean Isles\COKI'
+    vault_location = "allNotes"
     if os.path.exists(target_location):
         shutil.rmtree(target_location)
     copy_wiki_notes(vault_location, target_location)
